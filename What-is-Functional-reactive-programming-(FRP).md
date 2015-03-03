@@ -24,7 +24,7 @@ Originally Classic FRP (term used to describe original FRP formulation), disting
 - `Events` are **stream of incoming values**, each value is associated with it's time of occurrence
 - `Behaviors` are **dynamic values** that vary (possibly continuously) over time, a key characteristic in the classic FRP is that time is continuous.
 
-The semantic model, then defines a set of operations to compose values of those types. for example the `merge` *combinator* can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
+The semantic model then defines a set of operations to compose values of those types. for example the `merge` *combinator* can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
 
 (Note: In the following lines dynamic value and behavior denotes the same thing)
 
