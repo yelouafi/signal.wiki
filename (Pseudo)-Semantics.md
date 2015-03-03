@@ -50,7 +50,7 @@ there are 2 types of operations:
 
 ##.filter()
 *filter: S -> F -> T -> SV*  
-*filter (s, f, t ) = *
+_filter (s, f, t ) = _
 
 - *f( s(t) ) != NA => s(t)*  
 - *else => NA*
