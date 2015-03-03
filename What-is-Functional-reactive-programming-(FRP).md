@@ -43,7 +43,7 @@ cyclicColor(t0) = 'red' until (leftButtonDown after t0) then
                   cyclicColor(t2)
 where
 t1 = occurrence time of the first leftButtonDown event
-t1 = occurrence time of the second leftButtonDown event
+t2 = occurrence time of the second leftButtonDown event
 ```
 A key observation, here, is the recursive definition of cyclicColor behavior.
 
