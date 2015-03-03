@@ -22,7 +22,7 @@ In a FRP system
 
 Historically, FRP was designed by [Conal Elliott and Paul Hudak in 1997](http://conal.net/papers/icfp97/), and used to implement a prototype of an animation library in Haskell, called [Fran](http://conal.net/fran/).
 
-Originally FRP (term used to describe original FRP formulation), distinguishes to key types:
+Originally Classic FRP (term used to describe original FRP formulation), distinguishes to key types:
 - `Events` are stream of incoming value, each value is associated with it's time of occurrence
 - `Behaviours` are dynamic values that vary over time.
 
