@@ -119,7 +119,7 @@ or you can delay it by 2000 millis (if millis is unit of time animation)
 delayedAnimeB(t) = timeTransform(animeB, timeB-2, t)
 ```
 
-Actually, there exists multiples FRP implementations in javascript, (RxJS, Bacon.js, elm); but actually they are more or less far from the semantics of the original FRP formulation.
+There exists multiples FRP implementations in javascript, (RxJS, Bacon.js, elm); but actually they are more or less far from the semantics of the original FRP formulation.
 
 Characteristics of the original FRP are precisely described by one of its creators, C. Eliott, [in this SO post](http://stackoverflow.com/questions/1028250/what-is-functional-reactive-programming):
 >So, what is FRP? You could have invented it yourself. Start with these ideas:
