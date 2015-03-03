@@ -20,14 +20,14 @@ NA: null equivalent for signals
 Signals can either have a Value or Neant
 	
 ###Time
-T : An ordered domain *(t<sub>0</sub>, t<sub>1</sub>, ..., t<sub>2</sub>)*  
+T : An ordered domain *(t<sub>0</sub>, t<sub>1</sub>, ..., t<sub>n</sub>)*  
 Values of T forms the `program clock`
 
 ###Signal
-*S: T -> T -> SV*  
-a set of `SV` values that a signal take over time `T`. 
-Signals are discrete if at any time *t<sub>i</sub> => S = (ti, NA)*  
-example: *[ (t<sub>0</sub>, v<sub>0</sub>), ..., (t<sub>k</sub>, NA), ..., (t<sub>n</sub>, v<sub>m</sub>) ]*
+*S: T -> SV*  
+a set of `SV` values that a signal take over time `T`.  
+Signals are discrete if:  
+- at any time *t<sub>i</sub> >= t<sub>0</sub> => S(t<sub>0</sub>, t<sub>i</sub>) = NA*  
 
 the first `T` parameter denotes the *start time* of *S*, making this an explicit parameter allow us to disambiguates
 the semantics related to higher order signals (signals of signals).
