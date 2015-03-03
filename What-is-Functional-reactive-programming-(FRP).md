@@ -22,9 +22,11 @@ Historically, FRP was designed by [Conal Elliott and Paul Hudak in 1997](http://
 
 Originally Classic FRP (term used to describe original FRP formulation), distinguishes 2 key concepts:
 - `Events` are **stream of incoming values**, each value is associated with it's time of occurrence
-- `Behaviors` are **dynamic values** that vary (possibly continuously) over time, a key characteristic in the classic FRP is that time is continuous (in the following lines dynamic value and behavior denotes the same thing).
+- `Behaviors` are **dynamic values** that vary (possibly continuously) over time, a key characteristic in the classic FRP is that time is continuous.
 
-and then defines a set of operations to compose values of those types. for example the `merge` *combinator* can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
+The semantic model, then defines a set of operations to compose values of those types. for example the `merge` *combinator* can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
+
+(Note: In the following lines dynamic value and behavior denotes the same thing)
 
 IMO, 2 key distinguishing features in FRP from other reactive paradigms (like data-flow languages, data-binding frameworks) are:  
 - **Declarative reactivity** : dynamic values can be expressed, declaratively, as reactions to events. As we'll see in the examples below, FRP push the limits of the traditional data-binding frameworks. While data-bidning can only captures non-discrete semantics, by expressing relations between stateful properties, FRP bridges the gap between discrete and continuous world, and makes it possible expressing dynamic values in terms of both discrete (events) and continuous values. 
