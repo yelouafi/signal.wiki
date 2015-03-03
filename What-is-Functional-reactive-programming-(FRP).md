@@ -1,9 +1,40 @@
+Disambiguation: What vs How (Or Denotational vs Operational)
+============================================
+Consider the classical factorial definition
+```
+factorial n = 1 if n = 0
+              n * factorial(n-1) otherwise
+```
+And now consider this implementation in pseudo code
+```
+factorial(n)
+  acc = 0
+  for i = n to 1
+    acc = acc * i
+  return acc
+```
+The first definition is called: *declarative*, *denotational*  
+The second definition is called: *imperative*, *operational*  
+
+And so generally, there are 2 ways you can look at a software problem (or any computable problem)
+- By defining relations as in mathematical functions
+- By defining list of operations (algorithm) in order to answer the problem question
+
+Speaking of FRP, the aim of this article is to define **what FRP is** and not **How FRP operates under in a certain implementation**. 
+
+[Quoting from one of the 2 designers of FRP](http://stackoverflow.com/a/1030631)
+> Personally, I like to think about what FRP means, rather than how it might be implemented. So I don't describe FRP in representation/implementation terms as Thomas K does in another answer (graphs, nodes, edges, firing, execution, etc). There are many possible implementation styles, but no implementation says what FRP is.
+
+
+
+Classic FRP
+============
 Suppose we have this code
 ```javascript
 var a = 10, 
     b = 12,
     c = a + b;
-//...later
+//...
 onSomeEvent(function(eventData) {
   // do some computations involving eventData and the actual program state
   ...
@@ -66,9 +97,9 @@ sumB = lift(sum);
 ```
 you can apply `sumB` to any 2 (numeric) behaviors. The result will be a dynamic value that will reflect, at any instant, the sum of the 2 source behaviors.
 
-Another powerful feature of CFRP is *tempral modularity* and can be of great use in animations. Tee concept permts *temporal transforms* in a similar way that you achieve 2D and 3D transforms with vectorial shapes. 
+Another powerful feature of CFRP is *temporal modularity*. The concept permits *temporal transforms* in a similar way that you achieve *spatial transforms* (2D and 3D transforms: scale, translate...) with vectorial shapes. 
 
-To understand, let's define the base behavior: the time itself
+To illustrate, let's define the base behavior: the time itself
 ```
 timeB(t) = t
 ```
@@ -88,7 +119,7 @@ or you can delay it by 2000 millis (if millis is unit of time animation)
 delayedAnimeB(t) = timeTransform(animeB, timeB-2, t)
 ```
 
-Actually, there exists multiples FRP implementations in javascript, (RxJS, Bacon.js, elm); but actually they are more or less far from the semantics of the original FRP formulation, either for efficiency reasons or by misunderstanding of the CFRP semantics.
+Actually, there exists multiples FRP implementations in javascript, (RxJS, Bacon.js, elm); but actually they are more or less far from the semantics of the original FRP formulation.
 
 Characteristics of the original FRP are precisely described by one of its creators, C. Eliott, [in this SO post](http://stackoverflow.com/questions/1028250/what-is-functional-reactive-programming):
 >So, what is FRP? You could have invented it yourself. Start with these ideas:
