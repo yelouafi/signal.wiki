@@ -64,6 +64,31 @@ sumB = lift(sum);
 ```
 you can apply `sumB` to any 2 (numeric) behaviors. The result will be a dynamic value that will reflect, at any instant, the sum of the 2 source behaviors.
 
+Another powerful feature of CFRP is *tempral modularity* and can be of great use in animations. Tee concept permts *temporal transforms* in a similar way that you achieve 2D and 3D transforms with vectorial shapes. 
+
+To understand, let's define the base behavior: the time itself
+```
+timeB(t) = t
+```
+Put simply, time is the `id` function for behaviors. Now we define the `timeTransform` function
+```
+timeTransform(dynVal, dynTime, t) = dynVal(dynTime(t))
+```
+`timeTransform` take a dynamic value and a dynamic time and returns at time t, the value of the dynamic value at the transformed time: ie the value of the dynamic time at time T
+
+For example, if animeB is an animation behavior, you can slow it by a factor of 2
+```
+slowedAnimeB(t) = timeTransform(animeB, timeB/2, t)
+```
+
+or you can delay it by 2000 millis (if millis is unit of time animation)
+```
+delayedAnimeB(t) = timeTransform(animeB, timeB-2, t)
+```
+
+
+Classic FRP is a rich powerful programming model, you can do th
+
 Characteristics of Classic FRP are precisely described by one of its creators, C. Eliott, [in this SO post](http://stackoverflow.com/questions/1028250/what-is-functional-reactive-programming):
 >So, what is FRP? You could have invented it yourself. Start with these ideas:
 
