@@ -26,11 +26,6 @@ Values of T forms the `program clock`
 ###Signal
 *S: T -> SV*  
 a set of `SV` values that a signal take over time `T`.  
-Signals are discrete if:  
-- at any time *t<sub>i</sub> >= t<sub>0</sub> => S(t<sub>0</sub>, t<sub>i</sub>) = NA*  
-
-the first `T` parameter denotes the *start time* of *S*, making this an explicit parameter allow us to disambiguates
-the semantics related to higher order signals (signals of signals).
 
 ###Stateful Signal
 *SS: T -> V*  
@@ -52,15 +47,15 @@ there are 2 types of operations:
 
 ##.merge()
 *merge: [S] -> S*  
-*merge( [s<sub>i</sub>], t<sub>0</sub>, t<sub>j</sub> ) =*
+*merge( [s<sub>i</sub>], t<sub>m</sub> ) =*
 
-- *first s<sub>i</sub>( t<sub>0</sub>, t<sub>j</sub> ) != NA ) || NA*
+- *first s<sub>i</sub>( t<sub>m</sub> ) != NA ) || NA*
 
 ##.filter()  
 *filter: S -> F -> S*  
-*filter (s, f, t<sub>0</sub>, t<sub>i</sub> ) =*
+*filter (s, f, t<sub>i</sub> ) =*
 
-- *f( s( t<sub>0</sub>, t<sub>i</sub>) ) != NA .......=> s( t<sub>0</sub>, t<sub>i</sub> )*  
+- *f( s( t<sub>i</sub>) ) != NA .......=> s( t<sub>i</sub> )*  
 - *else ...........................=> NA*
 
 2- Signal functions
@@ -69,27 +64,27 @@ there are 2 types of operations:
 ##.keep()
 
 *keep: S -> V -> SS*  
-*keep(s, v, t<sub>0</sub>, t<sub>i</sub>) =*  
+*keep(s, v, t<sub>i</sub>) =*  
 
-- *(t<sub>i</sub> == t<sub>0</sub>)................=> v*
-- *s( t<sub>0</sub>, t<sub>i</sub>) != NA ......=>	s( t<sub>0</sub>, t<sub>i</sub> )*  
-- *else .....................=>	s( t<sub>0</sub>, t<sub>i-1</sub> )*
+- *s(t<sub>i</sub>) == NA................=> v*
+- *s(t<sub>i</sub>) != NA ......=>	s(t<sub>i</sub>)*  
+- *else .....................=>	s(t<sub>i-1</sub>)*
 
 
 ##.map()
 *map: F -> [S] -> S*  
-*map (f, [s], t<sub>0</sub>, t<sub>i</sub>) =*
+*map (f, [s], t<sub>i</sub>) =*
 
-- *all( [ s(t<sub>0</sub>, t<sub>i</sub>) ] ) != NA ......=> f( [ s(t<sub>0</sub>, t<sub>i</sub>) ] )*
+- *all( [ s(t<sub>i</sub>) ] ) != NA ......=> f( [ s(t<sub>i</sub>) ] )*
 - *else ................................=> NA*
 
 ##.fold()
 *fold: F -> V -> S -> SS*  
-*fold (f, v, s, t<sub>0</sub>, t<sub>i</sub>) =*
+*fold (f, v, s, t<sub>i</sub>) =*
 
-- *t<sub>i</sub> == t<sub>0</sub>...........=> v*
-- *else.............. => f( v, s( t<sub>0</sub>, t<sub>i-1</sub> ) )*
+- *s(t<sub>i</sub>) == NA...........=> v*
+- *else.............. => f( v, s(t<sub>i-1</sub>) )*
 
 ##.swtich()
 *switch: S -> SS*  
-*switch(s, t<sub>0</sub>, t<sub>i</sub>) = s(t<sub>0</sub>, t<sub>i</sub>)(t<sub>i</sub>, t<sub>i</sub>)*
+*switch(s, t<sub>i</sub>) = s(t<sub>i</sub>)(t<sub>i</sub>)*
