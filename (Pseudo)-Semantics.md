@@ -24,9 +24,9 @@ T : An ordered domain *(t<sub>0</sub>, t<sub>1</sub>, ..., t<sub>2</sub>)*
 Values of T forms the `program clock`
 
 ###Signal
-*S: T -> SV*
-a set of signal values `SV` that a signal take over time `T`.  
-Signals are discrete if for any time *t<sub>i</sub> => S = (ti, NA)*  
+*S: T -> SV*  
+a set of `SV` values that a signal take over time `T`.  
+Signals are discrete if at any time *t<sub>i</sub> => S = (ti, NA)*  
 example: *[ (t<sub>0</sub>, v<sub>0</sub>), ..., (t<sub>k</sub>, NA), ..., (t<sub>n</sub>, v<sub>m</sub>) ]*
 
 ###Stateful Signal
