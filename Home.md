@@ -23,12 +23,36 @@ In a FRP system
 Historically, FRP was designed by [Conal Elliott and Paul Hudak in 1997](http://conal.net/papers/icfp97/), and used to implement a prototype of an animation library in Haskell, called [Fran](http://conal.net/fran/).
 
 Originally Classic FRP (term used to describe original FRP formulation), distinguishes to key types:
-- `Events` are stream of incoming value, each value is associated with it's time of occurrence
+- `Events` are stream of incoming values, each value is associated with it's time of occurrence
 - `Behaviours` are dynamic values that vary over time.
 
-and then defines a set of `combinators` to compose values of those types. for example the `merge` combinator can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
+and then defines a set of operations to compose values of those types. for example the `merge` *combinator* can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
 
 A key distinguishing FRP, from other reactive paradigms(like data-flow, observable) is **composability**. combination of event streams and behaviours produces another event streams/behaviours, which in turn can be combined with other blocks of the system, leading to a great deal of flexibility.
+
+For example, there is a `until` *combinator* can be used to produce dynamic value in reaction to events. Observe this pseudo-code
+```
+color = 'red' until leftButtonDown then 'blue'
+```
+As static functions that take static inputs produce static results; *behaviour functions* that take behaviour inputs wil produce a behaviour output, ie a dynamic value that will **always** reflect the result of the function computation. In the below example, the `cycle` function will produce a behaviour that cycle between 2 colors
+```
+cycle(c1, c2, event) = c1 until event then cycle(c2, c1, event)
+```
+Note that the 2 input colors may also be dynamic behaviours obtained from another behaviour function.
+
+in FRP, you can also take a *normal* function and transform it into a behaviour function; this operation is called *lifting*. so for example if you write
+```
+function sum(a, b) {
+  return a + b;
+}
+
+sumB = lift(sum);
+
+
+
+This is the simplest form of using `until`; it means that the value of color is initially `'red'`, then after the first `leftButtonDown` event becomes (and stay) `'blue'`.
+
+Classic FRP also 
 
 Classic FRP is precisely described by one of its creators, C. Eliott, [in this SO post](http://stackoverflow.com/questions/1028250/what-is-functional-reactive-programming):
 >So, what is FRP? You could have invented it yourself. Start with these ideas:
