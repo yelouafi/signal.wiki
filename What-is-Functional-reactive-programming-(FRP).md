@@ -26,7 +26,7 @@ Originally Classic FRP (term used to describe original FRP formulation), disting
 
 The semantic model then defines a set of operations to compose values of those types. for example the `merge` *combinator* can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
 
-(Note: In the following lines dynamic value and behavior denotes the same thing)
+(Note: In the following lines `dynamic value` and `behavior` denotes the same thing)
 
 IMO, 2 key distinguishing features in FRP from other reactive paradigms (like data-flow languages, data-binding frameworks) are:  
 - **Declarative reactivity** : dynamic values can be expressed, declaratively, as reactions to events. As we'll see in the examples below, FRP push the limits of the traditional data-binding frameworks. While data-bidning can only captures non-discrete semantics, by expressing relations between stateful properties, FRP bridges the gap between discrete and continuous world, and makes it possible expressing dynamic values in terms of both discrete (events) and continuous values. 
@@ -51,7 +51,7 @@ A key observation, here, is the recursive definition of cyclicColor behavior.
 
 As static functions that take static inputs produce static results; *dynamic functions* that take dynamic inputs will produce a dynamic output, ie a behavior that will **always** reflect the result of the function computation. In the below example, the `cycle` function will produce a behavior that cycle between 2 colors on each event occurrence.
 ```
-cycle(c1, c2, t) = c1 until (leftButtonDown after t) then cycle(c2, c1, t1)
+cycle(c1, c2, t) = c1(t) until (leftButtonDown after t) then cycle(c2, c1, t1)
 where t1 is the time associated with the leftButtonDown occurrence
 ```
 Note that the 2 input colors may also be dynamic values, and possibly obtained from another dynamic function. 
