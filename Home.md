@@ -14,7 +14,7 @@ onSomeEvent(function(eventData) {
   c = a + b;
 });
 ```
-In the imperative programming paradigm, and a context of traditional event/callback style; you usually respond to events, by doing some computations and update your program state (`a`, `b`, `c`) according to some defined rules. Put another way, the program consists of a serie of state mutations in response to input events.
+In the imperative programming paradigm, and a context of traditional event/callback style; you usually respond to events, by doing some computations and update your program state (`a`, `b`, `c`) according to some defined rules. Put another way, the program consists of a series of state mutations in response to input events.
 
 In a FRP system
 - events are viewed as streams of values
@@ -22,23 +22,28 @@ In a FRP system
 
 Historically, FRP was designed by [Conal Elliott and Paul Hudak in 1997](http://conal.net/papers/icfp97/), and used to implement a prototype of an animation library in Haskell, called [Fran](http://conal.net/fran/).
 
-Originally Classic FRP (term used to describe original FRP formulation), distinguishes to key types:
-- `Events` are stream of incoming values, each value is associated with it's time of occurrence
-- `Behaviours` are dynamic values that vary over time.
+Originally Classic FRP (term used to describe original FRP formulation), distinguishes 2 key concepts:
+- `Events` are **stream of incoming values**, each value is associated with it's time of occurrence
+- `Behaviors` are **dynamic values** that vary over time (in the following lines dynamic value and behavior denotes the same thing).
 
 and then defines a set of operations to compose values of those types. for example the `merge` *combinator* can merge together 2 event streams to produce another stream that include all the occurrences from both 2 sources.
 
-A key distinguishing FRP, from other reactive paradigms(like data-flow, observable) is **composability**. combination of event streams and behaviours produces another event streams/behaviours, which in turn can be combined with other blocks of the system, leading to a great deal of flexibility.
+2 key distinguishing features in FRP from other reactive paradigms(like data-flow languages, data-binding frameworks) are:  
+- **Declarative reactivity** : dynamic values can be expressed, declaratively, as reactions to events. As we'll see in the examples below, FRP push the limits of the traditional data-binding frameworks. While data-bidning can only captures non-discrete semantics, by expressing relations between stateful properties, FRP bridges the gap between discrete and continuous world, and makes it possible expressing dynamic values in terms of both discrete (events) and continuous values. 
+- **composability** : combination of event streams and behaviors produces other event streams/behaviors, which in turn can be used as building blogs in other combination. Compare this to the traditional event/callback style, where you have to write the necessary *glue code* in order to put together different pieces of your program.
 
-For example, there is a `until` *combinator* can be used to produce dynamic value in reaction to events. Observe this pseudo-code
+For example, there is a `until` *combinator* can be used to produce dynamic values in reaction to events. Observe this pseudo-code
 ```
-color = 'red' until leftButtonDown then 'blue'
+color(t) = 'red' until (leftButtonDown after t) then 'blue'
 ```
-As static functions that take static inputs produce static results; *behaviour functions* that take behaviour inputs wil produce a behaviour output, ie a dynamic value that will **always** reflect the result of the function computation. In the below example, the `cycle` function will produce a behaviour that cycle between 2 colors
+This is the simplest form of using `until`; it means that the value of `color` at `t` is initially `'red'`, then after the first `leftButtonDown` event occurrence **after `t`** becomes (and stay) `'blue'`.
+
+As static functions that take static inputs produce static results; *dynamic functions* that take dynamic inputs will produce a dynamic output, ie a behavior that will **always** reflect the result of the function computation. In the below example, the `cycle` function will produce a behavior that cycle between 2 colors on each event occurrence.
 ```
-cycle(c1, c2, event) = c1 until event then cycle(c2, c1, event)
+cycle(c1, c2, t) = c1 until (leftButtonDown after t) then cycle(c2, c1, t1)
+where t1 is the time associated with the leftButtonDown occurrence
 ```
-Note that the 2 input colors may also be dynamic behaviours obtained from another behaviour function.
+Note that the 2 input colors may also be dynamic values, and possibly obtained from another dynamic function. Another key observation is the recursive definition of cycle function.
 
 in FRP, you can also take a *normal* function and transform it into a behaviour function; this operation is called *lifting*. so for example if you write
 ```
@@ -47,14 +52,10 @@ function sum(a, b) {
 }
 
 sumB = lift(sum);
+```
+you can apply `sumB` to any 2 (numeric) behaviors. The result will be a dynamic value that will reflect, at any instant, the sum of the 2 source behaviors.
 
-
-
-This is the simplest form of using `until`; it means that the value of color is initially `'red'`, then after the first `leftButtonDown` event becomes (and stay) `'blue'`.
-
-Classic FRP also 
-
-Classic FRP is precisely described by one of its creators, C. Eliott, [in this SO post](http://stackoverflow.com/questions/1028250/what-is-functional-reactive-programming):
+Characteristics of Classic FRP are precisely described by one of its creators, C. Eliott, [in this SO post](http://stackoverflow.com/questions/1028250/what-is-functional-reactive-programming):
 >So, what is FRP? You could have invented it yourself. Start with these ideas:
 
 >- Dynamic/evolving values (i.e., values "over time") are first class values in themselves. You can define them and combine them, pass them into & out of functions. I called these things "behaviors".
