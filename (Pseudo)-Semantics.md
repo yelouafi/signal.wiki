@@ -1,3 +1,6 @@
+this page presents the semantics of the library; for the purists, please note this is not a rigorous formal definition in the spirit of the denotational method. If you spot an abstraction leak, or an ambiguous/incorrect definition, please let me know  (you can use the issue page or email me directly).
+
+Semantics of functions are written in pseudo Haskell code (`F: X -> Y -> Z` means `F` is a function that take 2 arguments of `X` and `Y` and returns a result of type `Z`. But it can as well means `F` is a function that take one argument of type `X` and produce another function of type `X -> Z`).
 
 Domains
 ========
@@ -49,8 +52,8 @@ there are 2 types of operations:
 *merge( [s<sub>i</sub>], t ) = first( s<sub>i</sub>(t) != NA ) or NA*
 
 ##.filter()
-*filter: S -> F -> T -> SV*  
-_filter (s, f, t ) = _
+*filter: S -> F -> T -> SV*
+*filter (s, f, t) =*
 
 - *f( s(t) ) != NA => s(t)*  
 - *else => NA*
@@ -61,7 +64,7 @@ _filter (s, f, t ) = _
 ##.keep()
 
 *keep: S -> V -> T -> V*  
-*keep(s, v, t<sub>i</sub>) = *  
+*keep(s, v, t<sub>i</sub>) =*  
 
 - *(t<sub>i</sub> == t<sub>0</sub>) => v*
 - *s(t<sub>i</sub>) != NA =>	s(t<sub>i</sub>)*  
