@@ -1,5 +1,3 @@
-What is Functional reactive programming (FRP)
-----------------------------------------------
 Suppose we have this code
 ```javascript
 var a = 10, 
