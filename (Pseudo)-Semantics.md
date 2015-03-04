@@ -27,7 +27,7 @@ Values of T forms the `program clock`
 *S: T -> SV*  
 a set of `SV` values that a signal take over time `T`. 
 Signals are discrete if at any time *t<sub>i</sub> => S = (ti, NA)*  
-example: *[ (t<sub>0</sub>, v<sub>0</sub>), ..., (t<sub>k</sub>, NA), ..., (t<sub>n</sub>, v<sub>m</sub>) ]*
+In the followings, S<sub>T</sub> denotes a Signal carrying a value of a specific type `T`. We will omit the type indice when it is not relevent.
 
 ###Stateful Signal
 *SS: T -> V*  
@@ -78,5 +78,5 @@ there are 2 types of operations:
 - *else.............=> v*
 
 ##.swtich()
-*switch: S -> SS*  
-*switch(s, t<sub>0</sub>, t<sub>i</sub>) = s(t<sub>0</sub>, t<sub>i</sub>)(t<sub>i</sub>, t<sub>i</sub>)*
+*switch: SS -> S<sub>SS</sub> -> SS*  
+*switch(s, t<sub>i</sub>) = s(t<sub>i</sub>)(t<sub>i</sub>)*
