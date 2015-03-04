@@ -8,8 +8,8 @@ factorial n = 1 if n = 0
 And now consider this implementation in pseudo code
 ```
 factorial(n)
-  acc = 0
-  for i = n to 1
+  acc = 1
+  for i = 1 to n
     acc = acc * i
   return acc
 ```
