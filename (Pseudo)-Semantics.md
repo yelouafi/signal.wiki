@@ -20,12 +20,14 @@ NA: null equivalent for signals
 Signals can either have a Value or Neant
 	
 ###Time
-T : An ordered domain *(t<sub>0</sub>, t<sub>1</sub>, ..., t<sub>n</sub>)*  
+T : An ordered domain *(t<sub>0</sub>, t<sub>1</sub>, ..., t<sub>2</sub>)*  
 Values of T forms the `program clock`
 
 ###Signal
 *S: T -> SV*  
-a set of `SV` values that a signal take over time `T`.  
+a set of `SV` values that a signal take over time `T`. 
+Signals are discrete if at any time *t<sub>i</sub> => S = (ti, NA)*  
+example: *[ (t<sub>0</sub>, v<sub>0</sub>), ..., (t<sub>k</sub>, NA), ..., (t<sub>n</sub>, v<sub>m</sub>) ]*
 
 ###Stateful Signal
 *SS: T -> V*  
@@ -55,36 +57,26 @@ there are 2 types of operations:
 *filter: S -> F -> S*  
 *filter (s, f, t<sub>i</sub> ) =*
 
-- *f( s( t<sub>i</sub>) ) != NA .......=> s( t<sub>i</sub> )*  
+- *f( s( t<sub>i</sub>) ) != NA ...........=> s( t<sub>i</sub> )*  
 - *else ...........................=> NA*
 
 2- Signal functions
 --------------------
 
-##.keep()
-
-*keep: S -> V -> SS*  
-*keep(s, v, t<sub>i</sub>) =*  
-
-- *s(t<sub>i</sub>) == NA................=> v*
-- *s(t<sub>i</sub>) != NA ......=>	s(t<sub>i</sub>)*  
-- *else .....................=>	s(t<sub>i-1</sub>)*
-
-
 ##.map()
 *map: F -> [S] -> S*  
 *map (f, [s], t<sub>i</sub>) =*
 
-- *all( [ s(t<sub>i</sub>) ] ) != NA ......=> f( [ s(t<sub>i</sub>) ] )*
+- *all( [ s(t<sub>i</sub>) ] ) != NA ...........=> f( [ s(t<sub>i</sub>) ] )*
 - *else ................................=> NA*
 
 ##.fold()
 *fold: F -> V -> S -> SS*  
-*fold (f, v, s, t<sub>i</sub>) =*
+*fold (f, v, s, t<sub>0</sub>, t<sub>i</sub>) =*
 
-- *s(t<sub>i</sub>) == NA...........=> v*
-- *else.............. => f( v, s(t<sub>i-1</sub>) )*
+- *t<sub>i</sub> > t<sub>0</sub>...........=> f( fold( f, v, s, t<sub>0</sub>, t<sub>i-1</sub>), s(t<sub>i</sub>) )*
+- *else.............=> v*
 
 ##.swtich()
 *switch: S -> SS*  
-*switch(s, t<sub>i</sub>) = s(t<sub>i</sub>)(t<sub>i</sub>)*
+*switch(s, t<sub>0</sub>, t<sub>i</sub>) = s(t<sub>0</sub>, t<sub>i</sub>)(t<sub>i</sub>, t<sub>i</sub>)*
