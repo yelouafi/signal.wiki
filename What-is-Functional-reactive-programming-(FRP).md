@@ -49,6 +49,16 @@ In a FRP system
 - events are viewed as **streams** of values
 - mutables variables are replaced by **behaviors**, values that vary (possibly continuously) over time (or in reaction to events)
 
+So the above example would look something like
+```javascript
+// a is a behavior that starts as 10 and then switches on each occurrence of SomeEvent to a value calculated by the function given on the 2nd argument
+var a = constant(10).switch(someEvent, (ev)=> ... ),
+// b is a constant behavior
+    b = constant(12),
+// sum is function, lift apply the function **continously over time** on the behavior arguments, so the resulting behavior (here c) always reflect the sum of a and b
+    c = sum.lift(a, b); 
+```
+
 Historically, FRP was designed by [Conal Elliott and Paul Hudak in 1997](http://conal.net/papers/icfp97/), and used to implement [Fran](http://conal.net/fran/) : an animation library written in Haskell.
 
 Originally Classic FRP (term used to describe original FRP formulation), distinguishes 2 key concepts:
