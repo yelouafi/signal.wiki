@@ -12,10 +12,10 @@ V : all values of meaning to the program
 *F: [V] -> V*  
 A function over program values
 
-###Neant
+### Neant
 NA: null equivalent for signals
 
-###Signal Value
+### Signal Value
 *SV = V || NA*  
 Signals can either have a Value or Neant
 	
