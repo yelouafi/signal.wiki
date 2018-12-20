@@ -5,10 +5,10 @@ Semantics of functions are written in pseudo Haskell code (`F: X -> Y -> Z` mean
 Domains
 ========
 
-###Value 
+### Value 
 V : all values of meaning to the program 
 	
-###Function
+### Function
 *F: [V] -> V*  
 A function over program values
 
@@ -19,17 +19,17 @@ NA: null equivalent for signals
 *SV = V || NA*  
 Signals can either have a Value or Neant
 	
-###Time
+### Time
 T : An ordered domain *(t<sub>0</sub>, t<sub>1</sub>, ..., t<sub>2</sub>)*  
 Values of T forms the `program clock`
 
-###Signal
+### Signal
 *S: T -> SV*  
 a set of `SV` values that a signal take over time `T`. 
 Signals are discrete if at any time *t<sub>i</sub> => S = (ti, NA)*  
 In the followings, S<sub>T</sub> denotes a Signal carrying a value of a specific type `T`. We will omit the type indice when it is not relevent.
 
-###Stateful Signal
+### Stateful Signal
 *SS: T -> V*  
 Stateful signals can not have a `NA` value at any point in time
 	
@@ -47,13 +47,13 @@ there are 2 types of operations:
 1- Event operators
 ---------------------
 
-##.merge()
+## .merge()
 *merge: [S] -> S*  
 *merge( [s<sub>i</sub>], t<sub>m</sub> ) =*
 
 - *first s<sub>i</sub>( t<sub>m</sub> ) != NA ) || NA*
 
-##.filter()  
+## .filter()  
 *filter: S -> F -> S*  
 *filter (s, f, t<sub>i</sub> ) =*
 
@@ -63,20 +63,20 @@ there are 2 types of operations:
 2- Signal functions
 --------------------
 
-##.map()
+## .map()
 *map: F -> [S] -> S*  
 *map (f, [s], t<sub>i</sub>) =*
 
 - *all( [ s(t<sub>i</sub>) ] ) != NA ...........=> f( [ s(t<sub>i</sub>) ] )*
 - *else ................................=> NA*
 
-##.fold()
+## .fold()
 *fold: F -> V -> S -> SS*  
 *fold (f, v, s, t<sub>0</sub>, t<sub>i</sub>) =*
 
 - *t<sub>i</sub> > t<sub>0</sub>...........=> f( fold( f, v, s, t<sub>0</sub>, t<sub>i-1</sub>), s(t<sub>i</sub>) )*
 - *else.............=> v*
 
-##.swtich()
+## .swtich()
 *switch: SS -> S<sub>SS</sub> -> SS*  
 *switch(s, t<sub>i</sub>) = s(t<sub>i</sub>)(t<sub>i</sub>)*
