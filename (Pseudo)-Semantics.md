@@ -41,8 +41,8 @@ Operations
 
 there are 2 types of operations:
 
-1. Event operators: Those who can act on the program clock (merge, filter)
-2. Signal function: Those who act on the signal values
+1. Event operators: can act on the program clock (merge, filter)
+2. Signal function: can act on the signal values
 
 1- Event operators
 ---------------------
